@@ -116,6 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "",
       "4. PROJECTS",
       "- Group 6 Cafeteria Food Ordering System: https://github.com/jooust-group-6/ICB3215-GROUP-6-CAFETERIA",
+      "- Live Demo: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
       "- Network Security Assessment, Digital Forensics Investigation & Web Application Security Labs",
       "",
       "5. REFERENCE",
