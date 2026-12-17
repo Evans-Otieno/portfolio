@@ -4,23 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Evance Otieno | Cybersecurity &amp; Digital Forensics Portfolio</title>
-  <meta name="description" content="Portfolio of Evance Otieno — Year 2 BSc Computer Security &amp; Forensics student at JOOUST, Kenya." />
+  <meta name="description" content="Personal cybersecurity and digital forensics portfolio of Evance Otieno (ICB 3215)." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-circuit-layer" aria-hidden="true"></div>
+
   <!-- Header & Navigation -->
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="#hero" class="brand">
         <span class="name-cycle"><em>Evance Otieno</em></span>
       </a>
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <button id="menuToggle" class="btn btn-outline menu-btn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+        &#9776; Menu
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="Primary Navigation">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#projects">Projects</a>
         <a href="#certifications">Certifications</a>
+        <a href="#services">Services</a>
+        <a href="#resume">CV</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -34,7 +41,248 @@
     </div>
   </header>
 
-  <main>
+  <main class="page-main">
     <!-- 01. Hero Section -->
-    <section id="hero" class="section hero">
-      <div class="container">
+    <section id="hero" class="section cyber-box hero-box">
+      <p class="eyebrow">01. Cybersecurity &amp; Digital Forensics</p>
+      <div class="portrait-frame">
+        <img src="portrait.jpg" alt="Portrait of Evance Otieno" class="portrait-img" />
+      </div>
+      <h1>Hi, I&rsquo;m <span class="name-cycle"><em>Evance Otieno</em></span></h1>
+      <p class="lead">
+        Computer Security and Forensics student building practical skills in digital evidence investigation, network security, system modeling, and secure web application development.
+      </p>
+      <div class="row center-row">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="Evance_Otieno_Resume_CV.pdf" download="Evance_Otieno_Resume_CV.pdf" class="btn btn-outline">
+          Download CV &#8595;
+        </a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- 02. About Me & Professional Summary -->
+    <section id="about" class="section cyber-box">
+      <p class="eyebrow">02. About Me</p>
+      <h2>Biography &amp; Professional Summary</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>Biography</h3>
+          <p class="muted">
+            I am Evance Otieno, a passionate Computer Security and Forensics student focused on how digital systems operate, fail, get attacked, and get investigated. I enjoy combining disciplined security analysis with clean, interactive web engineering.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Professional Focus</h3>
+          <p class="muted">
+            My core areas include forensic investigations, network traffic analysis, operating system behavior, UML system architecture, and responsive web applications built with plain HTML, CSS, and JavaScript.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Core Technical Skills & Tooling -->
+    <section id="skills" class="section cyber-box">
+      <p class="eyebrow">03. Technical Skills</p>
+      <h2>Skills &amp; Security Tooling</h2>
+      <div class="grid three-col">
+        <div class="card">
+          <h3>Forensics &amp; Defense</h3>
+          <ul class="clean-list">
+            <li>Digital Forensic Investigations</li>
+            <li>FTK Imager &amp; Disk Acquisition</li>
+            <li>Chain of Custody Procedures</li>
+            <li>Kali Linux &amp; VirtualBox Labs</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Networks &amp; Systems</h3>
+          <ul class="clean-list">
+            <li>Wireshark Packet Inspection</li>
+            <li>Cisco Packet Tracer Topologies</li>
+            <li>TCP/IP &amp; Network Security</li>
+            <li>Operating Systems &amp; Scheduling</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Web &amp; System Design</h3>
+          <ul class="clean-list">
+            <li>HTML5, CSS3 &amp; Vanilla JavaScript</li>
+            <li>DOM Manipulation, Fetch &amp; localStorage</li>
+            <li>Visual Paradigm UML &amp; ERDs</li>
+            <li>Git &amp; GitHub Pages Publishing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Experience & Practical Lab Work -->
+    <section id="experience" class="section cyber-box">
+      <p class="eyebrow">04. Practical Experience</p>
+      <h2>Forensic Investigations &amp; Lab Work</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>Forensic Investigations &amp; Evidence Handling</h3>
+          <p class="muted">
+            Practiced disk image acquisition, artifact inspection, hash verification, and structured chain-of-custody documentation across virtualized lab environments while preserving evidence integrity.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Collaborative Web &amp; Lab Engineering</h3>
+          <p class="muted">
+            Built interactive web interfaces and multi-page coursework projects using HTML, external CSS, JavaScript, JSON, and <code>localStorage</code> alongside network simulation and packet capture labs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Education & Relevant Coursework -->
+    <section id="education" class="section cyber-box">
+      <p class="eyebrow">05. Education</p>
+      <h2>Academic Foundation</h2>
+      <div class="card center-card">
+        <h3>BSc. in Computer Security and Forensics</h3>
+        <p class="muted">
+          Focused on information security principles, digital forensics, operating systems, computer networks, system analysis and design, and web application technologies.
+        </p>
+      </div>
+    </section>
+
+    <!-- 06. Projects, GitHub & Documentation -->
+    <section id="projects" class="section cyber-box">
+      <p class="eyebrow">06. Projects, GitHub &amp; Documentation</p>
+      <h2>Featured Projects</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>JOOUST Group 8 Repository (ICB 3215)</h3>
+          <p class="muted">
+            Collaborative ICB 3215 web application repository with source code and live GitHub Pages deployment.
+          </p>
+          <div class="row center-row">
+            <a href="https://github.com/JOOUST-GROUP-8/CAMPUS-SHUTTLE-SEAT-RESERVATION" target="_blank" rel="noopener noreferrer" class="link-btn">Source Repo &#8599;</a>
+            <a href="https://jooust-group-8.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/" target="_blank" rel="noopener noreferrer" class="link-btn">Live Demo &#8599;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Password Strength Checker</h3>
+          <p class="muted">
+            Client-side security tool that evaluates password length, character mix, entropy, and weak patterns directly in the browser.
+          </p>
+          <div class="row center-row">
+            <a href="password-checker.html" class="link-btn">Open Tool &#8599;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>UML &amp; System Architecture Suite</h3>
+          <p class="muted">
+            Complete system modeling documentation including Use Case Diagrams, Data Flow Diagrams, Class Diagrams, ERDs, and wireframes.
+          </p>
+          <div class="row center-row">
+            <a href="#contact" class="link-btn">Request Docs &#8599;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Personal Cybersecurity Portfolio</h3>
+          <p class="muted">
+            Responsive 10-section portfolio built with plain HTML, CSS, and JavaScript featuring theme switching and direct CV downloads.
+          </p>
+          <div class="row center-row">
+            <a href="https://github.com/Evans-Otieno/portfolio" target="_blank" rel="noopener noreferrer" class="link-btn">Source Repo &#8599;</a>
+            <a href="https://evans-otieno.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="link-btn">Live Demo &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Certifications, Awards & Research -->
+    <section id="certifications" class="section cyber-box">
+      <p class="eyebrow">07. Certifications, Awards &amp; Research</p>
+      <h2>Milestones &amp; Research Focus</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>Milestones &amp; Achievements</h3>
+          <ul class="clean-list">
+            <li>Completed end-to-end UML system design deliverables</li>
+            <li>Published live web projects on GitHub Pages</li>
+            <li>Configured multi-tool virtualization and network labs</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Research &amp; Investigation Areas</h3>
+          <ul class="clean-list">
+            <li>Forensic disk imaging and chain-of-custody verification</li>
+            <li>Network protocol inspection and traffic anomalies</li>
+            <li>OS process/memory management and secure web state</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Services & Collaboration -->
+    <section id="services" class="section cyber-box">
+      <p class="eyebrow">08. Services &amp; Collaboration</p>
+      <h2>What I Offer</h2>
+      <div class="grid three-col">
+        <div class="card">
+          <h3>Front-End Web Builds</h3>
+          <p class="muted">Clean, responsive HTML, CSS, and JavaScript websites with interactive UI states and GitHub Pages hosting.</p>
+        </div>
+        <div class="card">
+          <h3>UML &amp; System Diagrams</h3>
+          <p class="muted">Clear Use Case, DFD, Class, and Entity-Relationship models structured for academic and software projects.</p>
+        </div>
+        <div class="card">
+          <h3>Forensic &amp; Network Labs</h3>
+          <p class="muted">Hands-on lab setups, Wireshark packet captures, and Cisco Packet Tracer network simulations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Resume & Direct Downloads -->
+    <section id="resume" class="section cyber-box">
+      <p class="eyebrow">09. Resume &amp; Downloads</p>
+      <h2>Curriculum Vitae</h2>
+      <div class="card center-card">
+        <p class="muted">
+          Download my CV directly as a PDF file for full details on skills, projects, and lab experience.
+        </p>
+        <a href="Evance_Otieno_Resume_CV.pdf" download="Evance_Otieno_Resume_CV.pdf" class="btn btn-primary">
+          Download CV (PDF) &#8595;
+        </a>
+      </div>
+    </section>
+
+    <!-- 10. Contact & Social Links -->
+    <section id="contact" class="section cyber-box">
+      <p class="eyebrow">10. Contact</p>
+      <h2>Reach Out</h2>
+      <div class="grid two-col">
+        <div class="card">
+          <h3>Direct Channels</h3>
+          <ul class="clean-list">
+            <li><strong>Email:</strong> <a href="mailto:e6807200@gmail.com">e6807200@gmail.com</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/254706437888" target="_blank" rel="noopener noreferrer">0706 437888</a> / <a href="https://wa.me/254703268941" target="_blank" rel="noopener noreferrer">0703268941</a></li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/Evans-Otieno" target="_blank" rel="noopener noreferrer">github.com/Evans-Otieno</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Collaborate</h3>
+          <p class="muted">
+            Available for web development collaborations, forensic/network lab work, and security-focused projects.
+          </p>
+          <a href="mailto:e6807200@gmail.com" class="btn btn-outline">Send Email &#8599;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer cyber-box">
+    <p class="muted">&copy; 2026 <span class="name-cycle"><em>Evance Otieno</em></span> &bull; ICB 3215 Portfolio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
