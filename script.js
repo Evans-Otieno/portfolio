@@ -1,112 +1,39 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const html = document.documentElement;
-  const body = document.body;
-  const modeBtn = document.getElementById("modeBtn");
+(function () {
+  const STORAGE_KEY = "portfolio_theme_mode";
+  const toggleBtn = document.getElementById("themeToggle");
+  const root = document.documentElement;
 
-  // 1. Italic Name Color Cycles Every 1 Second
-  const nameColors = [
-    "#38bdf8",
-    "#34d399",
-    "#fbbf24",
-    "#f472b6",
-    "#a78bfa",
-    "#2dd4bf"
-  ];
-  let idx = 0;
-  const cyclingNames = document.querySelectorAll("#italicName, .name-cycle");
-
-  if (cyclingNames.length > 0) {
-    cyclingNames.forEach((el) => {
-      el.style.fontStyle = "italic";
-      el.style.color = nameColors[0];
-    });
-
-    setInterval(() => {
-      idx = (idx + 1) % nameColors.length;
-      cyclingNames.forEach((el) => {
-        el.style.color = nameColors[idx];
-      });
-    }, 1000);
-  }
-
-  // 2. Working Light Mode & Dark Mode Toggle
-  const applyMode = (mode) => {
+  function applyMode(mode) {
     const isLight = mode === "light";
-    const activeMode = isLight ? "light" : "dark";
-    html.setAttribute("data-mode", activeMode);
-    if (body) {
-      body.setAttribute("data-mode", activeMode);
-      body.classList.toggle("light-mode", isLight);
+    root.setAttribute("data-mode", isLight ? "light" : "dark");
+    document.body.classList.toggle("light-mode", isLight);
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", String(isLight));
     }
-    try {
-      localStorage.setItem("eo_mode", activeMode);
-    } catch {
-      // Ignore storage restrictions if any
-    }
-    if (modeBtn) {
-      modeBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
-    }
-  };
-
-  let savedMode = "dark";
-  try {
-    savedMode = localStorage.getItem("eo_mode") || "dark";
-  } catch {
-    savedMode = "dark";
   }
+
+  const savedMode = localStorage.getItem(STORAGE_KEY) || "dark";
   applyMode(savedMode);
 
-  if (modeBtn) {
-    modeBtn.addEventListener("click", () => {
-      const current = html.getAttribute("data-mode") || "dark";
-      applyMode(current === "dark" ? "light" : "dark");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const current = root.getAttribute("data-mode") === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      localStorage.setItem(STORAGE_KEY, next);
+      applyMode(next);
     });
   }
 
-  // 3. Specialization Filter Pills
-  const pills = document.querySelectorAll(".pill");
-  const domainItems = document.querySelectorAll("#domainList li");
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      pills.forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      const filter = pill.getAttribute("data-filter");
-      domainItems.forEach((li) => {
-        const match = filter === "all" || li.getAttribute("data-cat") === filter;
-        li.classList.toggle("hidden", !match);
+  // Subtle accent color cycle for .name-cycle elements
+  const nameElements = document.querySelectorAll(".name-cycle em");
+  if (nameElements.length > 0) {
+    const palette = ["#38bdf8", "#a855f7", "#22c55e", "#f59e0b", "#f43f5e"];
+    let idx = 0;
+    setInterval(() => {
+      idx = (idx + 1) % palette.length;
+      nameElements.forEach((el) => {
+        el.style.color = palette[idx];
       });
-    });
-  });
-
-  // 4. Copy Email
-  const copyBtn = document.getElementById("copyEmailBtn");
-  const copyStatus = document.getElementById("copyStatus");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("e6807200@gmail.com");
-        if (copyStatus) copyStatus.textContent = "Copied!";
-      } catch {
-        if (copyStatus) copyStatus.textContent = "e6807200@gmail.com";
-      }
-    });
+    }, 2400);
   }
-
-  // 5. Contact Form Validation
-  const form = document.getElementById("msgForm");
-  const formStatus = document.getElementById("formStatus");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("cName").value.trim();
-      const email = document.getElementById("cEmail").value.trim();
-      const msg = document.getElementById("cMsg").value.trim();
-      if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 5) {
-        if (formStatus) formStatus.textContent = "Please enter your name, a valid email, and a short message.";
-        return;
-      }
-      if (formStatus) formStatus.textContent = `Message validated for ${name}. Ready to send to e6807200@gmail.com.`;
-      form.reset();
-    });
-  }
-});
+})();
