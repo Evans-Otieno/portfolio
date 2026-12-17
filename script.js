@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   }
 
-  // 2. 4 Themes + Light/Dark Mode (Saved in localStorage)
+  // 2. 4 Themes + Working Light/Dark Mode (Saved in localStorage)
   const applyAppearance = (theme, mode) => {
     html.setAttribute("data-theme", theme);
     html.setAttribute("data-mode", mode);
@@ -50,7 +50,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Specialization Filter Pills
+  // 3. View CV PDF First Before Downloading
+  const viewCvBtn = document.getElementById("viewCvBtn");
+  const viewCvBottomBtn = document.getElementById("viewCvBottomBtn");
+  const closeCvBtn = document.getElementById("closeCvBtn");
+  const cvViewerBox = document.getElementById("cvViewerBox");
+
+  const openCvPreview = () => {
+    if (!cvViewerBox) return;
+    cvViewerBox.classList.remove("hidden");
+    cvViewerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  if (viewCvBtn) viewCvBtn.addEventListener("click", openCvPreview);
+  if (viewCvBottomBtn) viewCvBottomBtn.addEventListener("click", openCvPreview);
+  if (closeCvBtn && cvViewerBox) {
+    closeCvBtn.addEventListener("click", () => cvViewerBox.classList.add("hidden"));
+  }
+
+  // 4. Specialization Filter Pills
   const pills = document.querySelectorAll(".pill");
   const domainItems = document.querySelectorAll("#domainList li");
   pills.forEach((pill) => {
@@ -64,38 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
-
-  // 4. Downloadable CV (.txt)
-  const cvBtn = document.getElementById("cvBtn");
-  const cvStatus = document.getElementById("cvStatus");
-  if (cvBtn) {
-    cvBtn.addEventListener("click", () => {
-      const text = [
-        "EVANCE OTIENO",
-        "BSc Computer Security & Forensics (Year 2, JOOUST)",
-        "Homa Bay, Kenya | 0706 437888 / 0703 268941 | e6807200@gmail.com",
-        "GitHub: https://github.com/evans-otieno",
-        "LinkedIn: https://www.linkedin.com/in/evance-otieno-148b36356",
-        "",
-        "PROJECTS:",
-        "- Group 6 Cafeteria: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
-        "- Group 9 CampusRide: https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html",
-        "- Password Strength Checker: https://evans-otieno.github.io/portfolio/password-checker.html",
-        "",
-        "REFERENCE: Lecturer Richard Omollo, JOOUST (contact available upon request)"
-      ].join("\n");
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Evance_Otieno_CV.txt";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      if (cvStatus) cvStatus.textContent = "Downloaded Evance_Otieno_CV.txt";
-    });
-  }
 
   // 5. Copy Email
   const copyBtn = document.getElementById("copyEmailBtn");
