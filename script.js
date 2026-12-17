@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement;
-  const themeSelect = document.getElementById("themeSelect");
   const modeBtn = document.getElementById("modeBtn");
 
   // 1. Italic Name Color Cycles Every 1 Second
@@ -29,53 +28,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   }
 
-  // 2. 4 Themes + Working Light/Dark Mode (Saved in localStorage)
-  const applyAppearance = (theme, mode) => {
-    html.setAttribute("data-theme", theme);
+  // 2. Dark / Light Mode Toggle (Saved in localStorage)
+  const applyMode = (mode) => {
     html.setAttribute("data-mode", mode);
-    localStorage.setItem("eo_theme", theme);
     localStorage.setItem("eo_mode", mode);
-    if (themeSelect) themeSelect.value = theme;
-    if (modeBtn) modeBtn.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+    if (modeBtn) {
+      modeBtn.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+    }
   };
 
-  applyAppearance(
-    localStorage.getItem("eo_theme") || "ocean-blue",
-    localStorage.getItem("eo_mode") || "dark"
-  );
-
-  if (themeSelect) {
-    themeSelect.addEventListener("change", () => {
-      applyAppearance(themeSelect.value, html.getAttribute("data-mode") || "dark");
-    });
-  }
+  applyMode(localStorage.getItem("eo_mode") || "dark");
 
   if (modeBtn) {
     modeBtn.addEventListener("click", () => {
       const next = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
-      applyAppearance(html.getAttribute("data-theme") || "ocean-blue", next);
+      applyMode(next);
     });
   }
 
-  // 3. View CV PDF First Before Downloading
-  const viewCvBtn = document.getElementById("viewCvBtn");
-  const viewCvBottomBtn = document.getElementById("viewCvBottomBtn");
-  const closeCvBtn = document.getElementById("closeCvBtn");
-  const cvViewerBox = document.getElementById("cvViewerBox");
-
-  const openCvPreview = () => {
-    if (!cvViewerBox) return;
-    cvViewerBox.classList.remove("hidden");
-    cvViewerBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-
-  if (viewCvBtn) viewCvBtn.addEventListener("click", openCvPreview);
-  if (viewCvBottomBtn) viewCvBottomBtn.addEventListener("click", openCvPreview);
-  if (closeCvBtn && cvViewerBox) {
-    closeCvBtn.addEventListener("click", () => cvViewerBox.classList.add("hidden"));
-  }
-
-  // 4. Specialization Filter Pills
+  // 3. Specialization Filter Pills
   const pills = document.querySelectorAll(".pill");
   const domainItems = document.querySelectorAll("#domainList li");
   pills.forEach((pill) => {
@@ -90,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Copy Email
+  // 4. Copy Email
   const copyBtn = document.getElementById("copyEmailBtn");
   const copyStatus = document.getElementById("copyStatus");
   if (copyBtn) {
@@ -104,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Contact Form Validation
+  // 5. Contact Form Validation
   const form = document.getElementById("msgForm");
   const formStatus = document.getElementById("formStatus");
   if (form) {
