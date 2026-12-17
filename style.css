@@ -1,4 +1,4 @@
-/* Compact ~20% CSS: Dark/Light mode, centered vertical boxes, alternating colors, blue palette */
+/* Compact ~20% CSS: Light/Dark mode switching, centered vertical boxes, alternating colors, blue palette */
 :root{--accent:#38bdf8;--accent2:#2563eb}
 [data-mode="dark"]{--bg:#071326;--box-a:#0d2140;--box-b:#112a52;--sub:#08172e;--text:#f0f9ff;--muted:#bae6fd;--border:rgba(125,211,252,.28);--btn-text:#041021}
 [data-mode="light"]{--bg:#bfdbfe;--box-a:#eff6ff;--box-b:#dbeafe;--sub:#ffffff;--text:#0b1f3a;--muted:#1e3a8a;--border:rgba(30,58,138,.28);--btn-text:#ffffff}
