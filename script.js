@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement;
-  const italicName = document.getElementById("italicName");
   const themeSelect = document.getElementById("themeSelect");
   const modeBtn = document.getElementById("modeBtn");
 
@@ -14,11 +13,19 @@ document.addEventListener("DOMContentLoaded", () => {
     "#2dd4bf"
   ];
   let idx = 0;
-  if (italicName) {
-    italicName.style.color = nameColors[0];
+  const cyclingNames = document.querySelectorAll("#italicName, .name-cycle");
+
+  if (cyclingNames.length > 0) {
+    cyclingNames.forEach((el) => {
+      el.style.fontStyle = "italic";
+      el.style.color = nameColors[0];
+    });
+
     setInterval(() => {
       idx = (idx + 1) % nameColors.length;
-      italicName.style.color = nameColors[idx];
+      cyclingNames.forEach((el) => {
+        el.style.color = nameColors[idx];
+      });
     }, 1000);
   }
 
