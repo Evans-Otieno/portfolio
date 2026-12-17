@@ -28,21 +28,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   }
 
-  // 2. Dark / Light Mode Toggle (Saved in localStorage)
+  // 2. Shift Between Light Mode and Dark Mode (Saved in localStorage)
   const applyMode = (mode) => {
-    html.setAttribute("data-mode", mode);
-    localStorage.setItem("eo_mode", mode);
+    const validMode = mode === "light" ? "light" : "dark";
+    html.setAttribute("data-mode", validMode);
+    if (document.body) {
+      document.body.setAttribute("data-mode", validMode);
+    }
+    try {
+      localStorage.setItem("eo_mode", validMode);
+    } catch {
+      // Ignore storage restrictions if any
+    }
     if (modeBtn) {
-      modeBtn.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+      modeBtn.textContent = validMode === "dark" ? "Light Mode" : "Dark Mode";
+      modeBtn.setAttribute(
+        "aria-label",
+        validMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
+      );
     }
   };
 
-  applyMode(localStorage.getItem("eo_mode") || "dark");
+  let savedMode = "dark";
+  try {
+    savedMode = localStorage.getItem("eo_mode") || "dark";
+  } catch {
+    savedMode = "dark";
+  }
+  applyMode(savedMode);
 
   if (modeBtn) {
     modeBtn.addEventListener("click", () => {
-      const next = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
-      applyMode(next);
+      const current = html.getAttribute("data-mode") || "dark";
+      applyMode(current === "dark" ? "light" : "dark");
     });
   }
 
