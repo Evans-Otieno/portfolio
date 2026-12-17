@@ -1,519 +1,188 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian">
+<html lang="en" data-theme="ocean-blue" data-mode="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EVANCE OTIENO | Future Penetration Tester &amp; Computer Security Portfolio</title>
+  <title>EVANCE OTIENO | Computer Security &amp; Forensics Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- STICKY TOP HEADER -->
-  <header class="top-header" id="topHeader">
+  <header class="top-header">
     <div class="header-inner">
       <a href="#home" class="brand-mark">
-        <span class="monogram-hex">EO</span>
-        <span class="brand-text">
-          <strong>EVANCE OTIENO</strong>
-          <small>Computer Security &amp; Forensics</small>
-        </span>
+        <span class="brand-badge">EO</span>
+        <span class="brand-name">EVANCE OTIENO</span>
       </a>
 
-      <nav class="top-nav" id="topNav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#objectives" class="nav-link">Education</a>
-        <a href="#specializations" class="nav-link">Specializations</a>
-        <a href="#tools" class="nav-link">Tools &amp; Labs</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#services" class="nav-link">Attachment</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#education">Education</a>
+        <a href="#specializations">Specializations</a>
+        <a href="#tools">Tools &amp; Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" id="themeToggleBtn" class="ctrl-btn" title="Switch Theme" aria-label="Switch Theme">&#9788; Light</button>
-        <button type="button" id="mobileMenuBtn" class="ctrl-btn menu-only" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <div class="controls-bar">
+        <select id="themeSelect" class="control-select" aria-label="Select Color Theme">
+          <option value="ocean-blue">Theme 1: Ocean Blue</option>
+          <option value="emerald-pulse">Theme 2: Emerald Pulse</option>
+          <option value="amber-grid">Theme 3: Amber Grid</option>
+          <option value="crimson-ops">Theme 4: Crimson Ops</option>
+        </select>
+        <button type="button" id="modeToggleBtn" class="mode-btn" aria-label="Toggle Light and Dark Mode">
+          &#9728; Light Mode
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="page-stack">
 
-    <!-- HERO SECTION: BOLD NAME AT THE TOP -->
-    <section id="home" class="hero-panel panel">
-      <div class="hero-top-row">
-        <span class="availability-chip"><span class="pulse"></span> Open to Industrial Attachment</span>
-        <span class="ethical-badge">Authorized Testing &amp; Ethical Practice Only</span>
-      </div>
-
-      <h1 class="hero-name">EVANCE OTIENO</h1>
-      <p class="hero-subtitle">Future Penetration Tester &bull; BSc Computer Security &amp; Forensics (Year 2, JOOUST)</p>
-
-      <p class="lead-copy">
-        Securing digital infrastructure through <span class="accent-text">offensive insight, vulnerability analysis,</span> and forensic rigor. Dedicated to ethical hacking, network defense, digital investigations, and secure web development.
+    <!-- BOLD NAME & HERO BOX -->
+    <section id="home" class="box hero-box">
+      <span class="top-kicker">BSc Computer Security &amp; Forensics &bull; Year 2 (JOOUST)</span>
+      <h1 class="bold-hero-name">EVANCE OTIENO</h1>
+      <p class="hero-tagline">Future Penetration Tester &bull; Vulnerability Analysis &bull; Digital Forensics</p>
+      <p class="hero-summary">
+        Passionate about ethical hacking, network security, digital investigations, and secure web development. Focused on building practical security skills and securing an industrial attachment opportunity.
       </p>
-
-      <div class="hero-cta-row">
-        <a href="#projects" class="action-btn primary-action">View My Projects &#8599;</a>
-        <button type="button" id="downloadCvTop" class="action-btn ghost-action">Download Full CV &#8595;</button>
-        <a href="#contact" class="action-btn ghost-action">Contact Me</a>
+      <div class="btn-row">
+        <a href="#projects" class="btn primary-btn">Explore Projects &#8595;</a>
+        <button type="button" id="downloadCvBtn" class="btn secondary-btn">Download CV (.txt) &#8595;</button>
+        <a href="#contact" class="btn secondary-btn">Get in Touch</a>
       </div>
-      <p class="toast-msg" id="cvToast" aria-live="polite"></p>
+      <p class="status-note" id="cvNote" aria-live="polite"></p>
+    </section>
 
-      <div class="hero-meta-bar">
-        <span>&#128205; Homa Bay, Kenya</span>
-        <span>&#127891; Jaramogi Oginga Odinga University of Science &amp; Technology</span>
-        <span>&#128231; e6807200@gmail.com</span>
-        <span>&#128222; 0706 437888 / 0703 268941</span>
-      </div>
-
-      <div class="split-intro">
-        <article class="info-slab">
-          <h3>02. About Me</h3>
-          <p>
-            I have a strong interest in understanding computer systems, identifying security weaknesses, investigating digital incidents, and developing secure technology solutions. I am committed to continuous learning, technical problem-solving, and applying theoretical knowledge to practical cybersecurity challenges.
-          </p>
-        </article>
-
-        <article class="info-slab">
-          <h3>03. Professional Profile</h3>
-          <p>
-            An aspiring cybersecurity professional focused on developing competencies in penetration testing, vulnerability assessment, network security, digital forensics, and secure web application development—combining academic foundations with hands-on lab practice to assess and strengthen information systems.
-          </p>
-        </article>
-      </div>
-
-      <blockquote class="manifesto-box">
-        <span class="manifesto-label">PERSONAL PROFESSIONAL STATEMENT</span>
-        <p>
-          &ldquo;I am a motivated Computer Security and Forensics student with a strong interest in ethical hacking, penetration testing, and digital investigations. I believe that effective cybersecurity requires continuous learning, practical experimentation, responsible technology use, and a commitment to protecting digital information.&rdquo;
-        </p>
+    <!-- ABOUT & PROFILE BOX -->
+    <section class="box">
+      <span class="box-tag">// 02 &amp; 03 &bull; ABOUT &amp; PROFILE</span>
+      <h2>About Me &amp; Professional Profile</h2>
+      <p>
+        I am a motivated Year 2 Computer Security and Forensics student at Jaramogi Oginga Odinga University of Science and Technology (JOOUST), based in Homa Bay, Kenya. I enjoy examining how systems work, spotting security weaknesses, preserving digital evidence, and building clean web interfaces.
+      </p>
+      <blockquote class="quote-box">
+        &ldquo;Effective cybersecurity combines continuous learning, hands-on experimentation, responsible testing within authorized scope, and clear documentation.&rdquo;
       </blockquote>
+    </section>
 
-      <div class="kpi-strip">
-        <div class="kpi-cell">
-          <strong>JOOUST</strong>
-          <span>School of Informatics &amp; Innovative Systems</span>
+    <!-- EDUCATION & OBJECTIVES BOX -->
+    <section id="education" class="box">
+      <span class="box-tag">// 04, 05 &amp; 22 &bull; EDUCATION &amp; CAREER GOALS</span>
+      <h2>Education &amp; Career Objectives</h2>
+      <p>
+        <strong>Jaramogi Oginga Odinga University of Science and Technology (JOOUST)</strong><br>
+        BSc in Computer Security and Forensics &bull; School of Informatics and Innovative Systems (2025&ndash;2028)
+      </p>
+      <ul class="clean-list">
+        <li>Develop practical ethical hacking, penetration testing, and vulnerability assessment skills.</li>
+        <li>Strengthen network security, operating system hardening, and digital forensics workflows.</li>
+        <li>Earn industry certifications and gain hands-on experience through industrial attachment.</li>
+        <li>Target roles: Penetration Tester, SOC Analyst, Digital Forensics Investigator, Security Analyst.</li>
+      </ul>
+    </section>
+
+    <!-- SPECIALIZATIONS BOX -->
+    <section id="specializations" class="box">
+      <span class="box-tag">// 06, 07 &amp; 08 &bull; CORE DOMAINS</span>
+      <h2>Cybersecurity Specializations &amp; Skills</h2>
+      <div class="filter-group" role="tablist" aria-label="Filter Specializations">
+        <button type="button" class="filter-pill active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="offensive">Offensive &amp; Web</button>
+        <button type="button" class="filter-pill" data-filter="defense">Network &amp; OS</button>
+        <button type="button" class="filter-pill" data-filter="forensics">Forensics &amp; GRC</button>
+      </div>
+      <ul class="clean-list" id="domainList">
+        <li data-cat="offensive">Ethical Hacking &amp; Penetration Testing (Reconnaissance, Vulnerability Assessment, Reporting)</li>
+        <li data-cat="offensive">Application &amp; Web Security (HTML, CSS, JavaScript, Auth &amp; Input Validation Concepts)</li>
+        <li data-cat="defense">Network Security &amp; TCP/IP (Packet Analysis, Routing/Switching Basics, Firewall Concepts)</li>
+        <li data-cat="defense">Operating System &amp; Endpoint Security (Linux &amp; Windows Hardening, Access Control)</li>
+        <li data-cat="forensics">Digital Forensics &amp; Evidence Integrity (Disk Imaging, File Systems, Chain of Custody)</li>
+        <li data-cat="forensics">Governance, Risk, Cryptography &amp; SOC Monitoring (Policies, Hashing, Log Analysis)</li>
+      </ul>
+    </section>
+
+    <!-- TOOLS & LABS BOX -->
+    <section id="tools" class="box">
+      <span class="box-tag">// 23 &amp; 24 &bull; SECURITY TOOLSET</span>
+      <h2>Security Tools &amp; Lab Practice</h2>
+      <ul class="clean-list">
+        <li><strong>Assessment &amp; Web:</strong> Kali Linux, Nmap, Burp Suite, OWASP ZAP, Metasploit (authorized lab use)</li>
+        <li><strong>Forensics &amp; Networks:</strong> Wireshark, Cisco Packet Tracer, Autopsy, FTK Imager, The Sleuth Kit</li>
+        <li><strong>Development &amp; Workflow:</strong> HTML5, CSS3, JavaScript, Python, SQL, Bash, Git &amp; GitHub</li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS BOX -->
+    <section id="projects" class="box">
+      <span class="box-tag">// 09 &amp; 19 &bull; PROJECTS &amp; DEMOS</span>
+      <h2>Featured Projects</h2>
+
+      <div class="project-item">
+        <h3>Group 6 Cafeteria Food Ordering System (ICB 3215)</h3>
+        <p>Collaborative web application built with HTML, CSS, and JavaScript for browsing meals, managing orders, and validating user input.</p>
+        <div class="link-row">
+          <a href="https://github.com/jooust-group-6/ICB3215-GROUP-6-CAFETERIA" target="_blank" rel="noopener noreferrer">Source Code &#8599;</a>
+          <a href="https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/" target="_blank" rel="noopener noreferrer">Live Demo &#8599;</a>
         </div>
-        <div class="kpi-cell">
-          <strong>Year 2</strong>
-          <span>BSc Computer Security &amp; Forensics (2025&ndash;2028)</span>
+      </div>
+
+      <div class="project-item">
+        <h3>CampusRide &mdash; Campus Shuttle Seat Reservation (Group 9, ICB 3215)</h3>
+        <p>Collaborative shuttle route and seat reservation web app using HTML, CSS, JavaScript, JSON, and localStorage persistence.</p>
+        <div class="link-row">
+          <a href="https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html" target="_blank" rel="noopener noreferrer">Live Demo &#8599;</a>
         </div>
-        <div class="kpi-cell">
-          <strong>12+ Domains</strong>
-          <span>Cybersecurity &amp; Forensic Specializations</span>
-        </div>
-        <div class="kpi-cell">
-          <strong>3+ Live Builds</strong>
-          <span>Cafeteria, CampusRide &amp; Security Tool</span>
+      </div>
+
+      <div class="project-item">
+        <h3>Password Strength Checker (Standalone HTML Tool)</h3>
+        <p>Client-side HTML, CSS, and JavaScript checker that evaluates password length and character diversity in the browser.</p>
+        <div class="link-row">
+          <a href="password-checker.html">Open Tool &#8599;</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4, 5 & 22: OBJECTIVES & EDUCATION -->
-    <section id="objectives" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 04 CAREER OBJECTIVES &bull; 05 EDUCATION &bull; 22 FUTURE GOALS</span>
-        <h2>Academic Foundation &amp; Career Trajectory</h2>
-      </div>
+    <!-- CONTACT & ATTACHMENT BOX -->
+    <section id="contact" class="box">
+      <span class="box-tag">// 16, 20, 21 &amp; 30 &bull; ATTACHMENT &amp; CONTACT</span>
+      <h2>Industrial Attachment &amp; Contact</h2>
+      <p>
+        Available for industrial attachment in cybersecurity, networking, IT support, or digital forensics.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Email:</strong> <a href="mailto:e6807200@gmail.com">e6807200@gmail.com</a> <button type="button" id="copyEmailBtn" class="small-btn">Copy</button> <span id="copyMsg" class="inline-note"></span></li>
+        <li><strong>Phone / WhatsApp:</strong> 0706 437888 / 0703 268941</li>
+        <li><strong>Location:</strong> Homa Bay, Kenya</li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/evans-otieno" target="_blank" rel="noopener noreferrer">github.com/evans-otieno</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/evance-otieno-148b36356" target="_blank" rel="noopener noreferrer">linkedin.com/in/evance-otieno-148b36356</a></li>
+        <li><strong>Reference:</strong> Lecturer Richard Omollo, JOOUST (available upon request)</li>
+      </ul>
 
-      <div class="education-banner">
-        <div class="edu-main">
-          <span class="pill-outline">2025 &ndash; 2028 (Expected Graduation) &bull; Current Level: Year 2</span>
-          <h3>Jaramogi Oginga Odinga University of Science and Technology (JOOUST)</h3>
-          <p class="edu-sub">Bachelor of Science in Computer Security and Forensics &mdash; School of Informatics and Innovative Systems</p>
-          <p class="muted">
-            Building a rigorous foundation in computer security, networking, programming, digital forensics, operating systems, database management, and information technology—applied continuously through coursework, practical assignments, and collaborative builds.
-          </p>
-        </div>
-        <div class="coursework-box">
-          <h4>Relevant University Coursework</h4>
-          <div class="chip-cloud">
-            <span>Computer Security &amp; Privacy</span>
-            <span>Computer Forensics</span>
-            <span>Computer Systems Architecture</span>
-            <span>Data Communication Principles</span>
-            <span>Operating Systems</span>
-            <span>Web Application Technologies</span>
-            <span>Computer Law, Ethics &amp; Society</span>
-            <span>Database Administration</span>
-            <span>Network Technologies</span>
-            <span>IT &amp; Computer Systems</span>
-          </div>
-        </div>
-      </div>
+      <form id="contactForm" class="stack-form" novalidate>
+        <label for="nameInput">Your Name</label>
+        <input type="text" id="nameInput" placeholder="Enter your name" required>
 
-      <div class="two-col-asymmetric">
-        <article class="outline-card">
-          <h3>04. Primary Career Objectives</h3>
-          <ul class="check-list">
-            <li>Developing advanced ethical hacking and penetration testing skills.</li>
-            <li>Mastering vulnerability assessment and remediation methodologies.</li>
-            <li>Improving network and web application security knowledge.</li>
-            <li>Gaining practical experience through cybersecurity laboratories.</li>
-            <li>Obtaining recognized professional certifications.</li>
-            <li>Securing industrial attachment and internship opportunities.</li>
-            <li>Contributing to responsible, ethical cybersecurity practices.</li>
-          </ul>
-        </article>
+        <label for="emailInput">Your Email</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" required>
 
-        <article class="outline-card">
-          <h3>22. Target Cybersecurity Roles</h3>
-          <p class="muted">Long-term ambition to protect organizations against cyber threats across specialized roles:</p>
-          <div class="role-pills">
-            <span>Penetration Tester</span>
-            <span>Ethical Hacker</span>
-            <span>Cybersecurity Analyst</span>
-            <span>Digital Forensics Investigator</span>
-            <span>SOC Analyst</span>
-            <span>Vulnerability Assessment Analyst</span>
-            <span>Network Security Engineer</span>
-            <span>Application Security Analyst</span>
-            <span>Incident Response Analyst</span>
-            <span>Security Researcher</span>
-          </div>
-        </article>
-      </div>
+        <label for="msgInput">Message</label>
+        <textarea id="msgInput" rows="3" placeholder="Write your message..." required></textarea>
+
+        <button type="submit" class="btn primary-btn full-width">Send Message &#8599;</button>
+        <p class="status-note" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
-    <!-- SECTION 6, 7 & 8: SKILLS & SPECIALIZATIONS -->
-    <section id="specializations" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 06 TECHNICAL SKILLS &bull; 07 SPECIALIZATIONS &bull; 08 AREAS OF INTEREST</span>
-        <h2>Technical Competencies &amp; Cybersecurity Specializations</h2>
-      </div>
-
-      <div class="skills-ribbon">
-        <h3>06. Developing Technical Skills</h3>
-        <div class="skill-matrix">
-          <div class="skill-node">HTML, CSS &amp; JavaScript</div>
-          <div class="skill-node">Web Application Development</div>
-          <div class="skill-node">Computer Networking &amp; Admin</div>
-          <div class="skill-node">Database Design &amp; Management</div>
-          <div class="skill-node">Computer Security Fundamentals</div>
-          <div class="skill-node">Digital Forensics Fundamentals</div>
-          <div class="skill-node">Operating Systems &amp; SysAdmin</div>
-          <div class="skill-node">Linux Fundamentals</div>
-          <div class="skill-node">Git &amp; GitHub</div>
-          <div class="skill-node">Technical Documentation</div>
-          <div class="skill-node">Problem-Solving &amp; Troubleshooting</div>
-          <div class="skill-node">Basic Programming Concepts</div>
-        </div>
-      </div>
-
-      <div class="spec-explorer">
-        <div class="explorer-top">
-          <div>
-            <h3>07 &amp; 08. 12 Cybersecurity Specialization Domains</h3>
-            <p class="muted">Filter domains by focus area:</p>
-          </div>
-          <div class="filter-tabs" role="tablist" aria-label="Specialization Category Filter">
-            <button type="button" class="tab-btn active" data-filter="all">All 12 Domains</button>
-            <button type="button" class="tab-btn" data-filter="offensive">Offensive &amp; AppSec</button>
-            <button type="button" class="tab-btn" data-filter="defense">Network &amp; Defense</button>
-            <button type="button" class="tab-btn" data-filter="forensics">Forensics, Crypto &amp; GRC</button>
-          </div>
-        </div>
-
-        <div class="spec-grid" id="specGrid">
-          <article class="spec-card" data-group="offensive">
-            <span class="spec-code">A &bull; OFFENSIVE</span>
-            <h4>Ethical Hacking &amp; Penetration Testing</h4>
-            <p>Reconnaissance, vulnerability assessment, password auditing, exploitation fundamentals, privilege escalation, and reporting.</p>
-          </article>
-
-          <article class="spec-card" data-group="defense">
-            <span class="spec-code">B &bull; INFRASTRUCTURE</span>
-            <h4>Network Security</h4>
-            <p>TCP/IP networking, firewall concepts, IDS/IPS, traffic analysis, wireless protection, VPNs, and secure architecture.</p>
-          </article>
-
-          <article class="spec-card" data-group="forensics">
-            <span class="spec-code">C &bull; INVESTIGATIONS</span>
-            <h4>Digital Forensics</h4>
-            <p>Evidence identification and preservation, file system analysis, deleted file recovery, disk imaging, and chain of custody.</p>
-          </article>
-
-          <article class="spec-card" data-group="defense">
-            <span class="spec-code">D &bull; OPERATIONS</span>
-            <h4>Cybersecurity Operations (SOC)</h4>
-            <p>Security monitoring, threat detection, log analysis, incident response, event investigation, SIEM, and risk assessment.</p>
-          </article>
-
-          <article class="spec-card" data-group="forensics">
-            <span class="spec-code">E &bull; THREAT ANALYSIS</span>
-            <h4>Malware Analysis &amp; Reverse Engineering</h4>
-            <p>Malware identification, suspicious file examination, static/dynamic analysis concepts, and detection fundamentals.</p>
-          </article>
-
-          <article class="spec-card" data-group="offensive">
-            <span class="spec-code">F &bull; APPSEC</span>
-            <h4>Application &amp; Web Security</h4>
-            <p>SQL injection and XSS prevention, authentication/authorization security, API security, and secure coding practices.</p>
-          </article>
-
-          <article class="spec-card" data-group="defense">
-            <span class="spec-code">G &bull; CLOUD</span>
-            <h4>Cloud &amp; Infrastructure Security</h4>
-            <p>Cloud access management, server protection, virtualization security, backup/recovery, and secure configuration.</p>
-          </article>
-
-          <article class="spec-card" data-group="defense">
-            <span class="spec-code">H &bull; ENDPOINTS</span>
-            <h4>Operating System &amp; Endpoint Security</h4>
-            <p>Windows and Linux hardening, user account management, endpoint protection, access control, and patch hygiene.</p>
-          </article>
-
-          <article class="spec-card" data-group="forensics">
-            <span class="spec-code">I &bull; DATA PROTECTION</span>
-            <h4>Cryptography &amp; Data Protection</h4>
-            <p>Encryption/decryption principles, public/private keys, digital signatures, hashing techniques, and data privacy.</p>
-          </article>
-
-          <article class="spec-card" data-group="forensics">
-            <span class="spec-code">J &bull; GOVERNANCE</span>
-            <h4>Governance, Risk &amp; Compliance (GRC)</h4>
-            <p>Security policies, risk management, audits, regulatory compliance, business continuity, and computer law/ethics.</p>
-          </article>
-
-          <article class="spec-card" data-group="defense">
-            <span class="spec-code">K &bull; ACCESS</span>
-            <h4>Identity &amp; Access Management (IAM)</h4>
-            <p>Authentication systems, MFA, authorization mechanisms, user access control, and privileged access management.</p>
-          </article>
-
-          <article class="spec-card" data-group="offensive">
-            <span class="spec-code">L &bull; EMERGING</span>
-            <h4>Emerging Cybersecurity Areas</h4>
-            <p>AI/ML for threat detection, IoT security, phishing awareness, cyber threat intelligence, OSINT, and mobile security.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 23 & 24: TOOLS & LABS -->
-    <section id="tools" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 23 SECURITY TOOLS &amp; TECHNOLOGIES &bull; 24 PRACTICAL LABS</span>
-        <h2>Security Toolset &amp; Controlled Laboratory Practice</h2>
-      </div>
-
-      <div class="tools-grid">
-        <div class="tool-box">
-          <h4>Penetration Testing &amp; Assessment</h4>
-          <ul>
-            <li><strong>Kali Linux</strong> &mdash; Security testing &amp; assessment OS</li>
-            <li><strong>Nmap</strong> &mdash; Network discovery &amp; port scanning</li>
-            <li><strong>Burp Suite</strong> &mdash; Web proxy &amp; request inspection</li>
-            <li><strong>Metasploit Framework</strong> &mdash; Controlled exploitation labs</li>
-            <li><strong>OWASP ZAP</strong> &mdash; Automated web vulnerability scanning</li>
-          </ul>
-        </div>
-
-        <div class="tool-box">
-          <h4>Digital Forensics &amp; Network Analysis</h4>
-          <ul>
-            <li><strong>Wireshark</strong> &mdash; Deep packet capture &amp; protocol analysis</li>
-            <li><strong>Cisco Packet Tracer</strong> &mdash; Network topology simulation</li>
-            <li><strong>Autopsy</strong> &mdash; Digital forensics &amp; file system analysis</li>
-            <li><strong>FTK Imager</strong> &mdash; Forensic disk imaging &amp; hashing</li>
-            <li><strong>The Sleuth Kit &amp; Volatility</strong> &mdash; Disk &amp; memory forensics</li>
-          </ul>
-        </div>
-
-        <div class="tool-box">
-          <h4>Platforms, Languages &amp; Workflow</h4>
-          <ul>
-            <li><strong>OS &amp; Virtualization:</strong> Linux, Windows, macOS, VirtualBox, VMware</li>
-            <li><strong>Languages:</strong> Python, Java, C/C++, HTML, CSS, JavaScript, SQL, Bash</li>
-            <li><strong>Version Control:</strong> Git &amp; GitHub repositories</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 9, 19 & 25: PROJECTS -->
-    <section id="projects" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 09 PROJECTS &bull; 19 GITHUB REPOSITORIES &bull; 25 DOCUMENTATION</span>
-        <h2>Projects, Live Demos &amp; Academic Labs</h2>
-      </div>
-
-      <div class="project-cards">
-        <!-- Group 6 Cafeteria -->
-        <article class="project-entry featured-entry">
-          <div class="entry-top">
-            <span class="entry-badge">COLLABORATIVE WEB PROJECT &bull; GROUP 6 &bull; ICB 3215</span>
-            <div class="entry-links">
-              <a href="https://github.com/jooust-group-6/ICB3215-GROUP-6-CAFETERIA" target="_blank" rel="noopener noreferrer">Source Repo &#8599;</a>
-              <a href="https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/" target="_blank" rel="noopener noreferrer">Live Demo &#8599;</a>
-            </div>
-          </div>
-          <h3>Group 6 Cafeteria Food Ordering System</h3>
-          <p class="muted">
-            Developed collaboratively for Web Application Technologies to streamline student meal browsing and ordering. Built with semantic HTML, responsive CSS, and modular JavaScript for menu categorization, interactive cart updates, and client-side form validation.
-          </p>
-          <div class="mini-chips">
-            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive UI</span><span>GitHub Pages</span>
-          </div>
-        </article>
-
-        <!-- Group 9 CampusRide -->
-        <article class="project-entry">
-          <div class="entry-top">
-            <span class="entry-badge">COLLABORATIVE WEB PROJECT &bull; GROUP 9 &bull; ICB 3215</span>
-            <div class="entry-links">
-              <a href="https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html" target="_blank" rel="noopener noreferrer">Live Demo &#8599;</a>
-            </div>
-          </div>
-          <h3>CampusRide &mdash; Campus Shuttle Seat Reservation</h3>
-          <p class="muted">
-            Collaborative web application for browsing campus shuttle routes and schedules, selecting seats interactively, confirming bookings, and persisting reservations with localStorage.
-          </p>
-          <div class="mini-chips">
-            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>JSON</span><span>localStorage</span>
-          </div>
-        </article>
-
-        <!-- Password Strength Checker -->
-        <article class="project-entry">
-          <div class="entry-top">
-            <span class="entry-badge">STANDALONE HTML MINI-TOOL</span>
-            <div class="entry-links">
-              <a href="password-checker.html">Open Tool &#8599;</a>
-            </div>
-          </div>
-          <h3>Password Strength Checker</h3>
-          <p class="muted">
-            Client-side HTML, CSS, and JavaScript utility that checks password length, uppercase/lowercase letters, numbers, and symbols locally in the browser with a live strength meter.
-          </p>
-          <div class="mini-chips">
-            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Security</span>
-          </div>
-        </article>
-
-        <!-- Academic Tracks -->
-        <article class="project-entry">
-          <span class="entry-badge">ACADEMIC SECURITY TRACK</span>
-          <h3>Network Security &amp; Vulnerability Assessment Labs</h3>
-          <p class="muted">
-            Studying network infrastructure and protocols, practicing authorized traffic monitoring and scanning in controlled labs, identifying weaknesses, and documenting remediation steps.
-          </p>
-        </article>
-
-        <article class="project-entry">
-          <span class="entry-badge">ACADEMIC FORENSICS TRACK</span>
-          <h3>Digital Forensics &amp; Evidence Preservation</h3>
-          <p class="muted">
-            Practicing digital evidence collection procedures, forensic disk imaging, file system examination, and chain-of-custody documentation following structured forensic principles.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 16 & 18: ATTACHMENT & SERVICES -->
-    <section id="services" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 16 INDUSTRIAL ATTACHMENT &bull; 18 PROFESSIONAL SERVICES</span>
-        <h2>Industrial Attachment Readiness &amp; Services</h2>
-      </div>
-
-      <div class="attachment-callout">
-        <div>
-          <span class="pill-outline">16. INDUSTRIAL ATTACHMENT</span>
-          <h3>Seeking Industrial Attachment in Cybersecurity, IT, Networking &amp; Digital Forensics</h3>
-          <p class="muted">
-            Ready to apply Year 2 BSc Computer Security and Forensics knowledge from JOOUST in a professional working environment—contributing positively to IT and security operations while building hands-on industry experience.
-          </p>
-        </div>
-        <a href="#contact" class="action-btn primary-action">Discuss Attachment &#8599;</a>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-tile"><span>01</span><h4>Website Development</h4><p>Responsive, clean HTML, CSS, and JavaScript interfaces.</p></div>
-        <div class="service-tile"><span>02</span><h4>System Troubleshooting</h4><p>Diagnosing hardware, software, and OS issues.</p></div>
-        <div class="service-tile"><span>03</span><h4>Network Configuration</h4><p>Local topologies, IP addressing, and connectivity checks.</p></div>
-        <div class="service-tile"><span>04</span><h4>Cybersecurity Awareness</h4><p>Phishing prevention, password hygiene, and safe habits.</p></div>
-      </div>
-    </section>
-
-    <!-- SECTION 20, 21 & 30: CONTACT & DOWNLOADS -->
-    <section id="contact" class="panel">
-      <div class="panel-head">
-        <span class="mono-tag">// 20 DOWNLOAD CV &bull; 21 CONTACT &bull; 30 COVER LETTER</span>
-        <h2>Application Documents &amp; Direct Contact</h2>
-      </div>
-
-      <div class="docs-bar">
-        <div>
-          <h3>CV &amp; Industrial Attachment Cover Letter</h3>
-          <p class="muted">Download formatted plain-text copies ready for quick review.</p>
-        </div>
-        <div class="doc-buttons">
-          <button type="button" id="downloadCvMain" class="action-btn primary-action">Download CV (.txt) &#8595;</button>
-          <button type="button" id="downloadCoverMain" class="action-btn ghost-action">Download Cover Letter (.txt) &#8595;</button>
-        </div>
-      </div>
-
-      <div class="contact-layout">
-        <div class="outline-card">
-          <h3>Contact Information</h3>
-          <dl class="contact-dl">
-            <div><dt>Full Name</dt><dd>Evance Otieno</dd></div>
-            <div>
-              <dt>Email Address</dt>
-              <dd>
-                <a href="mailto:e6807200@gmail.com">e6807200@gmail.com</a>
-                <button type="button" id="copyEmailBtn" class="mini-copy">Copy</button>
-                <small id="copyEmailFeedback" class="copy-hint" aria-live="polite"></small>
-              </dd>
-            </div>
-            <div><dt>Phone Numbers</dt><dd><a href="tel:+254706437888">0706 437888</a> / <a href="tel:+254703268941">0703 268941</a></dd></div>
-            <div><dt>Location</dt><dd>Homa Bay, Kenya</dd></div>
-            <div><dt>GitHub</dt><dd><a href="https://github.com/evans-otieno" target="_blank" rel="noopener noreferrer">github.com/evans-otieno</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/evance-otieno-148b36356" target="_blank" rel="noopener noreferrer">linkedin.com/in/evance-otieno-148b36356</a></dd></div>
-            <div><dt>Academic Reference</dt><dd>Lecturer Richard Omollo, JOOUST (contact available on request)</dd></div>
-          </dl>
-        </div>
-
-        <div class="outline-card">
-          <h3>Send a Direct Message</h3>
-          <form id="portfolioContactForm" novalidate>
-            <div class="field">
-              <label for="senderName">Your Name</label>
-              <input type="text" id="senderName" name="senderName" placeholder="Enter your full name" required>
-              <small class="field-error" id="errName"></small>
-            </div>
-
-            <div class="field">
-              <label for="senderEmail">Your Email</label>
-              <input type="email" id="senderEmail" name="senderEmail" placeholder="name@organization.com" required>
-              <small class="field-error" id="errEmail"></small>
-            </div>
-
-            <div class="field">
-              <label for="senderTopic">Topic</label>
-              <input type="text" id="senderTopic" name="senderTopic" placeholder="Industrial Attachment / Collaboration / Inquiry" required>
-              <small class="field-error" id="errTopic"></small>
-            </div>
-
-            <div class="field">
-              <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="senderMessage" rows="4" placeholder="Write your message..." required></textarea>
-              <small class="field-error" id="errMessage"></small>
-            </div>
-
-            <button type="submit" class="action-btn primary-action full-btn">Validate &amp; Send Message &#8599;</button>
-            <p class="submit-status" id="submitStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <footer class="workspace-footer">
-      <p><strong>EVANCE OTIENO</strong> &mdash; Future Penetration Tester | Computer Security and Forensics Student</p>
-      <p class="muted">&copy; 2026 Evance Otieno &bull; Homa Bay, Kenya</p>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <strong>EVANCE OTIENO</strong> &bull; Computer Security &amp; Forensics Portfolio &bull; Homa Bay, Kenya
+  </footer>
 
   <script src="script.js"></script>
 </body>
