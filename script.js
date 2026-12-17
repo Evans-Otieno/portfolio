@@ -1,126 +1,99 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const themeSelect = document.getElementById("themeSelect");
-  const modeToggleBtn = document.getElementById("modeToggleBtn");
+  const html = document.documentElement;
+  const italicName = document.getElementById("italicName");
+  const modeBtn = document.getElementById("modeBtn");
 
-  const savedTheme = localStorage.getItem("eo_theme") || "ocean-blue";
+  // Name color changes second by second in italics
+  const nameColors = [
+    "#38bdf8",
+    "#34d399",
+    "#fbbf24",
+    "#f472b6",
+    "#a78bfa",
+    "#2dd4bf"
+  ];
+  let colorIndex = 0;
+
+  if (italicName) {
+    italicName.style.color = nameColors[0];
+    setInterval(() => {
+      colorIndex = (colorIndex + 1) % nameColors.length;
+      italicName.style.color = nameColors[colorIndex];
+    }, 1000);
+  }
+
+  // Light / Dark Mode Toggle
   const savedMode = localStorage.getItem("eo_mode") || "dark";
-
-  function applyThemeAndMode(theme, mode) {
-    root.setAttribute("data-theme", theme);
-    root.setAttribute("data-mode", mode);
-    localStorage.setItem("eo_theme", theme);
+  const applyMode = (mode) => {
+    html.setAttribute("data-mode", mode);
     localStorage.setItem("eo_mode", mode);
-
-    if (themeSelect) themeSelect.value = theme;
-    if (modeToggleBtn) {
-      modeToggleBtn.innerHTML = mode === "dark" ? "&#9728; Light Mode" : "&#9790; Dark Mode";
+    if (modeBtn) {
+      modeBtn.textContent = mode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
     }
-  }
+  };
+  applyMode(savedMode);
 
-  applyThemeAndMode(savedTheme, savedMode);
-
-  if (themeSelect) {
-    themeSelect.addEventListener("change", () => {
-      applyThemeAndMode(themeSelect.value, root.getAttribute("data-mode") || "dark");
+  if (modeBtn) {
+    modeBtn.addEventListener("click", () => {
+      const next = html.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      applyMode(next);
     });
   }
 
-  if (modeToggleBtn) {
-    modeToggleBtn.addEventListener("click", () => {
-      const currentMode = root.getAttribute("data-mode");
-      const nextMode = currentMode === "dark" ? "light" : "dark";
-      applyThemeAndMode(root.getAttribute("data-theme") || "ocean-blue", nextMode);
-    });
-  }
-
-  // Specialization filter pills
-  const filterPills = document.querySelectorAll(".filter-pill");
-  const domainItems = document.querySelectorAll("#domainList li");
-
-  filterPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      filterPills.forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      const filter = pill.getAttribute("data-filter");
-
-      domainItems.forEach((li) => {
-        const show = filter === "all" || li.getAttribute("data-cat") === filter;
-        li.classList.toggle("hidden", !show);
-      });
-    });
-  });
-
-  // Download CV
-  const downloadCvBtn = document.getElementById("downloadCvBtn");
-  const cvNote = document.getElementById("cvNote");
-  if (downloadCvBtn) {
-    downloadCvBtn.addEventListener("click", () => {
-      const content = [
+  // CV Download
+  const cvBtn = document.getElementById("cvBtn");
+  const cvStatus = document.getElementById("cvStatus");
+  if (cvBtn) {
+    cvBtn.addEventListener("click", () => {
+      const text = [
         "EVANCE OTIENO",
         "BSc Computer Security & Forensics (Year 2, JOOUST)",
-        "Homa Bay, Kenya | 0706 437888 / 0703 268941 | e6807200@gmail.com",
+        "Email: e6807200@gmail.com | Phone: 0706 437888 / 0703 268941",
         "GitHub: https://github.com/evans-otieno",
         "LinkedIn: https://www.linkedin.com/in/evance-otieno-148b36356",
-        "",
-        "Projects:",
-        "- Group 6 Cafeteria: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
-        "- Group 9 CampusRide: https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html",
-        "- Password Checker: https://evans-otieno.github.io/portfolio/password-checker.html"
+        "Group 6 Cafeteria: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
+        "Group 9 CampusRide: https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html"
       ].join("\n");
-
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([text], { type: "text/plain" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "Evance_Otieno_CV.txt";
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      if (cvNote) cvNote.textContent = "Downloaded Evance_Otieno_CV.txt";
+      if (cvStatus) cvStatus.textContent = "CV downloaded.";
     });
   }
 
-  // Copy email
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const copyMsg = document.getElementById("copyMsg");
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
+  // Copy Email
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyStatus = document.getElementById("copyStatus");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText("e6807200@gmail.com");
-        if (copyMsg) copyMsg.textContent = "Copied!";
+        if (copyStatus) copyStatus.textContent = "Copied e6807200@gmail.com";
       } catch {
-        if (copyMsg) copyMsg.textContent = "e6807200@gmail.com";
+        if (copyStatus) copyStatus.textContent = "e6807200@gmail.com";
       }
     });
   }
 
-  // Contact form validation
-  const contactForm = document.getElementById("contactForm");
+  // Contact Form Validation
+  const form = document.getElementById("msgForm");
   const formStatus = document.getElementById("formStatus");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+  if (form) {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("nameInput").value.trim();
-      const email = document.getElementById("emailInput").value.trim();
-      const msg = document.getElementById("msgInput").value.trim();
-
-      if (name.length < 2) {
-        formStatus.textContent = "Please enter your name.";
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      if (!name || !email.includes("@") || msg.length < 5) {
+        if (formStatus) formStatus.textContent = "Please complete name, valid email, and message.";
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        formStatus.textContent = "Please enter a valid email address.";
-        return;
-      }
-      if (msg.length < 5) {
-        formStatus.textContent = "Please write a short message.";
-        return;
-      }
-
-      formStatus.textContent = `Message ready for ${name} (e6807200@gmail.com).`;
-      contactForm.reset();
+      if (formStatus) formStatus.textContent = `Message prepared for ${name}.`;
+      form.reset();
     });
   }
 });
