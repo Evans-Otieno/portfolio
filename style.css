@@ -1,6 +1,6 @@
 :root {
-  --page-bg: #dbe6f3;
-  --panel-bg: rgba(241, 245, 249, 0.94);
+  --page-bg: #0b2545;
+  --panel-bg: rgba(241, 245, 249, 0.95);
   --card-bg: #f8fafc;
   --pill-bg: #f1f5f9;
   --text: #1e293b;
@@ -8,14 +8,14 @@
   --border: #94a3b8;
   --accent: #2563eb;
   --accent-text: #ffffff;
-  --name-color: #d946ef;
-  --shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  --name-color: #10b981;
+  --shadow: 0 14px 30px rgba(2, 12, 27, 0.45);
 }
 
 html[data-mode="dark"],
 body.dark-mode {
-  --page-bg: #070b14;
-  --panel-bg: rgba(15, 23, 42, 0.94);
+  --page-bg: #040d1a;
+  --panel-bg: rgba(15, 23, 42, 0.95);
   --card-bg: #1e293b;
   --pill-bg: #0f172a;
   --text: #f1f5f9;
@@ -23,8 +23,8 @@ body.dark-mode {
   --border: #334155;
   --accent: #3b82f6;
   --accent-text: #ffffff;
-  --name-color: #f472b6;
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --name-color: #34d399;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
 }
 
 *,
@@ -52,10 +52,11 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.45;
   background-color: var(--page-bg);
-  background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
-  background-size: 28px 28px;
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(37, 99, 235, 0.35), transparent 58%),
+    radial-gradient(circle at 1px 1px, rgba(147, 197, 253, 0.2) 1px, transparent 0);
+  background-size: 100% 100%, 28px 28px;
 }
 
 .page-wrap {
