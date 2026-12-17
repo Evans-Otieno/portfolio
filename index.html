@@ -6,7 +6,7 @@
   <title>Evance Otieno | Future Penetration Tester &amp; Computer Security Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mode="dark">
   <main class="wrap">
 
     <!-- TOP HERO -->
@@ -36,7 +36,7 @@
         <a href="#projects" class="nav-box">06. Projects, GitHub &amp; Documentation</a>
         <a href="#growth" class="nav-box">07. Certifications, Awards &amp; Research</a>
         <a href="#services" class="nav-box">08. Industrial Attachment &amp; Services</a>
-        <a href="#community" class="nav-box">09. Workshops, Blog, Community &amp; Refs</a>
+        <a href="#community" class="nav-box">09. Workshops, Blog, Community &amp; References</a>
         <a href="#contact" class="nav-box">10. Contact, CV &amp; Cover Letter</a>
       </nav>
     </section>
@@ -279,4 +279,96 @@
       </div>
 
       <ul class="list">
+        <li><strong>01. Basic Website Development:</strong> Designing and building clean, responsive, and user-friendly web pages using HTML, CSS, and JavaScript with attention to layout structure, usability, and client-side validation.</li>
+        <li><strong>02. Computer Troubleshooting:</strong> Diagnosing and resolving everyday hardware issues, software errors, driver/configuration faults, and operating system problems systematically.</li>
+        <li><strong>03. Basic Network Configuration:</strong> Setting up local network layouts, configuring IP addressing and subnetting basics, testing connectivity, and verifying basic network reachability.</li>
+        <li><strong>04. Database Design:</strong> Planning structured relational schemas, defining tables and relationships, and organizing data cleanly for reliable storage and retrieval.</li>
+        <li><strong>05. Technical Documentation:</strong> Writing clear, organized system guides, laboratory reports, setup notes, and step-by-step technical procedures.</li>
+        <li><strong>06. Cybersecurity Awareness:</strong> Guiding peers and users on spotting phishing attempts, creating strong passwords, enabling multi-factor authentication, and practicing safe everyday computing habits.</li>
+        <li><strong>07. Authorized Basic Security Assessment:</strong> Reviewing systems, accounts, and configurations for common security weaknesses and misconfigurations strictly within authorized scope and permission.</li>
+        <li><strong>08. Computer System Maintenance:</strong> Performing routine operating system and software updates, checking backups, cleaning clutter, and keeping workstations running reliably.</li>
+      </ul>
+    </section>
+
+    <!-- 09. WORKSHOPS, BLOG, COMMUNITY & REFERENCES -->
+    <section id="community" class="box">
+      <p class="tag">// 09 WORKSHOPS, BLOG, COMMUNITY &amp; REFERENCES</p>
+      <h2>09. Workshops, Blog, Community &amp; References</h2>
+
+      <div class="card">
+        <h3>Workshops &amp; Seminars</h3>
+        <p class="muted">
+          Actively participating in university technical sessions, cybersecurity workshops, online training modules, and technology seminars to stay current with evolving security threats, defense practices, and collaborative learning alongside fellow students.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Blog &amp; Knowledge Sharing</h3>
+        <p class="muted">
+          Documenting clear, accessible explanations of cybersecurity concepts, web and scripting steps, laboratory walkthroughs, and practical lessons learned so fellow students can understand and apply them more easily.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Volunteer &amp; Community Contributions</h3>
+        <p class="muted">
+          Supporting peer study and troubleshooting, contributing to collaborative student technology projects, and helping promote safe, responsible digital habits within the campus and local community.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Professional &amp; Academic Reference</h3>
+        <p class="muted">
+          <strong>Lecturer Richard Omollo</strong> &mdash; School of Informatics and Innovative Systems, Jaramogi Oginga Odinga University of Science and Technology (JOOUST). Full contact details are available upon request with permission.
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT, CV & COVER LETTER -->
+    <section id="contact" class="box">
+      <p class="tag">// 10 CONTACT, CV &amp; COVER LETTER</p>
+      <h2>10. Contact, CV &amp; Cover Letter</h2>
+
+      <div class="card">
+        <h3>Curriculum Vitae (CV) &amp; Cover Letter</h3>
+        <p class="muted">
+          Download my current CV in PDF format for industrial attachment, internship, or entry-level opportunities in cybersecurity, penetration testing, networking, IT support, or digital forensics. A tailored cover letter and full academic/project details are available upon request alongside the CV.
+        </p>
+        <div class="row">
+          <a href="Evance_Otieno_CV.pdf" download="Evance_Otieno_CV.pdf" class="btn btn-primary">Download CV (PDF) &#8595;</a>
+        </div>
+      </div>
+
+      <ul class="list">
+        <li><strong>Full Name:</strong> <span class="name-cycle">Evance Otieno</span></li>
         <li>
+          <strong>Email:</strong> <a href="mailto:e6807200@gmail.com">e6807200@gmail.com</a>
+          <button type="button" id="copyEmailBtn" class="ctrl">Copy</button>
+          <span id="copyStatus" class="status-msg"></span>
+        </li>
+        <li><strong>Phone Numbers:</strong> 0706 437888 / 0703 268941 &bull; <strong>Location:</strong> Homa Bay, Kenya</li>
+        <li>
+          <strong>Profiles:</strong>
+          <a href="https://github.com/evans-otieno" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+          <a href="https://www.linkedin.com/in/evance-otieno-148b36356" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
+      </ul>
+
+      <form id="msgForm" novalidate>
+        <input type="text" id="cName" placeholder="Your name" required>
+        <input type="email" id="cEmail" placeholder="Your email" required>
+        <textarea id="cMsg" rows="3" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p id="formStatus" class="status-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="box">
+      <strong class="name-cycle">EVANCE OTIENO</strong> &mdash; Future Penetration Tester | Computer Security and Forensics Student<br>
+      <span class="muted">&copy; 2026 Evance Otieno &bull; Homa Bay, Kenya</span>
+    </footer>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
