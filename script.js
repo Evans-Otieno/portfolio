@@ -1,63 +1,60 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Obsidian / Warm-Stone Theme Toggle
+  // 1. Theme Toggle (Obsidian Dark / Warm-Stone Light)
   const rootEl = document.documentElement;
-  const desktopThemeBtn = document.getElementById("desktopThemeBtn");
-  const mobileThemeBtn = document.getElementById("mobileThemeBtn");
+  const themeBtn = document.getElementById("themeToggleBtn");
 
   const applyTheme = (theme) => {
     rootEl.setAttribute("data-theme", theme);
     localStorage.setItem("eo-obsidian-theme", theme);
-    const label = theme === "stone" ? "&#9790; Dark" : "&#9788; Light";
-    if (desktopThemeBtn) desktopThemeBtn.innerHTML = label;
-    if (mobileThemeBtn) mobileThemeBtn.innerHTML = theme === "stone" ? "&#9790;" : "&#9788;";
+    if (themeBtn) {
+      themeBtn.innerHTML = theme === "stone" ? "&#9790; Dark" : "&#9788; Light";
+    }
   };
 
   applyTheme(localStorage.getItem("eo-obsidian-theme") || "obsidian");
 
-  const toggleTheme = () => {
-    const next = rootEl.getAttribute("data-theme") === "obsidian" ? "stone" : "obsidian";
-    applyTheme(next);
-  };
-
-  if (desktopThemeBtn) desktopThemeBtn.addEventListener("click", toggleTheme);
-  if (mobileThemeBtn) mobileThemeBtn.addEventListener("click", toggleTheme);
-
-  // 2. Mobile Drawer Navigation
-  const drawerBtn = document.getElementById("drawerBtn");
-  const sidebar = document.getElementById("sidebar");
-
-  if (drawerBtn && sidebar) {
-    drawerBtn.addEventListener("click", () => {
-      const open = sidebar.classList.toggle("open");
-      drawerBtn.setAttribute("aria-expanded", String(open));
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "obsidian" ? "stone" : "obsidian";
+      applyTheme(next);
     });
   }
 
-  // 3. Scroll-Spy Active Navigation Highlight
-  const sideLinks = document.querySelectorAll(".side-link");
+  // 2. Mobile Navigation Menu Toggle
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const topNav = document.getElementById("topNav");
+
+  if (mobileMenuBtn && topNav) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = topNav.classList.toggle("open");
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  // 3. Scroll-Spy Active Link Highlight
+  const navLinks = document.querySelectorAll(".nav-link");
   const panels = document.querySelectorAll("main .panel");
 
-  sideLinks.forEach((link) => {
+  navLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      if (sidebar) sidebar.classList.remove("open");
-      if (drawerBtn) drawerBtn.setAttribute("aria-expanded", "false");
+      if (topNav) topNav.classList.remove("open");
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
     });
   });
 
   window.addEventListener("scroll", () => {
     let activeId = "home";
     panels.forEach((panel) => {
-      const rect = panel.getBoundingClientRect();
-      if (rect.top <= 160) {
+      if (panel.getBoundingClientRect().top <= 160) {
         activeId = panel.id;
       }
     });
-    sideLinks.forEach((link) => {
+    navLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
     });
   }, { passive: true });
 
-  // 4. Interactive Specialization Domain Filter
+  // 4. Specialization Filter Tabs
   const tabBtns = document.querySelectorAll(".tab-btn");
   const specCards = document.querySelectorAll(".spec-card");
 
@@ -66,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
       tabBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const filter = btn.getAttribute("data-filter");
-
       specCards.forEach((card) => {
         const match = filter === "all" || card.getAttribute("data-group") === filter;
         card.classList.toggle("hidden", !match);
@@ -74,9 +70,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 5. Downloadable Full CV & Cover Letter Generators
+  // 5. Downloadable CV & Cover Letter
   const cvToast = document.getElementById("cvToast");
-
   const triggerDownload = (filename, lines, toastMessage) => {
     const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -101,63 +96,46 @@ document.addEventListener("DOMContentLoaded", () => {
       "GitHub: https://github.com/evans-otieno",
       "LinkedIn: https://www.linkedin.com/in/evance-otieno-148b36356",
       "",
-      "1. PROFESSIONAL PROFILE",
-      "Year 2 Bachelor of Science in Computer Security and Forensics student at Jaramogi Oginga Odinga University of Science and Technology (JOOUST), focused on ethical hacking, penetration testing, vulnerability assessment, network security, digital forensics, and secure web application development.",
+      "EDUCATION",
+      "JOOUST | BSc Computer Security and Forensics (Year 2, 2025 - 2028)",
       "",
-      "2. EDUCATION",
-      "Jaramogi Oginga Odinga University of Science and Technology (JOOUST) | 2025 - 2028 (Expected)",
-      "BSc in Computer Security and Forensics - School of Informatics and Innovative Systems (Year 2)",
+      "PROJECTS",
+      "- Group 6 Cafeteria: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
+      "- Group 9 CampusRide: https://jooust-group-9.github.io/CAMPUS-SHUTTLE-SEAT-RESERVATION/routes.html",
+      "- Password Strength Checker: https://evans-otieno.github.io/portfolio/password-checker.html",
       "",
-      "3. CORE SPECIALIZATIONS & TOOLS",
-      "- Penetration Testing & Ethical Hacking (Kali Linux, Nmap, Burp Suite, Metasploit, OWASP ZAP)",
-      "- Network Security & Analysis (TCP/IP, Wireshark, Cisco Packet Tracer, Firewalls, IDS/IPS)",
-      "- Digital Forensics & Incident Response (Autopsy, FTK Imager, The Sleuth Kit, Volatility, Chain of Custody)",
-      "- Programming & Web Development (HTML, CSS, JavaScript, Python, Java, C/C++, SQL, Bash, Git/GitHub)",
-      "",
-      "4. PROJECTS",
-      "- Group 6 Cafeteria Food Ordering System: https://github.com/jooust-group-6/ICB3215-GROUP-6-CAFETERIA",
-      "- Live Demo: https://jooust-group-6.github.io/ICB3215-GROUP-6-CAFETERIA/",
-      "- Network Security Assessment, Digital Forensics Investigation & Web Application Security Labs",
-      "",
-      "5. REFERENCE",
-      "Lecturer Richard Omollo - Jaramogi Oginga Odinga University of Science and Technology (JOOUST)"
+      "REFERENCE",
+      "Lecturer Richard Omollo - JOOUST (contact available upon request)"
     ], "Downloaded Evance_Otieno_CV.txt");
   };
 
-  const downloadCoverLetter = () => {
+  const downloadCover = () => {
     triggerDownload("Evance_Otieno_Cover_Letter.txt", [
       "Evance Otieno",
-      "Homa Bay, Kenya",
-      "Tel: 0706 437888 / 0703 268941",
-      "Email: e6807200@gmail.com",
-      "GitHub: https://github.com/evans-otieno",
-      "LinkedIn: https://www.linkedin.com/in/evance-otieno-148b36356",
+      "Homa Bay, Kenya | 0706 437888 / 0703 268941 | e6807200@gmail.com",
       "",
-      "RE: APPLICATION FOR INDUSTRIAL ATTACHMENT / INTERNSHIP IN CYBERSECURITY & IT",
+      "RE: APPLICATION FOR INDUSTRIAL ATTACHMENT IN CYBERSECURITY & IT",
       "",
       "Dear Hiring Manager,",
       "",
-      "I am a Year 2 student pursuing a Bachelor of Science in Computer Security and Forensics at Jaramogi Oginga Odinga University of Science and Technology (JOOUST). I am writing to express my interest in an industrial attachment opportunity within your cybersecurity, network administration, digital forensics, or information technology team.",
-      "",
-      "Through my coursework and hands-on laboratory practice, I have built foundational capabilities in penetration testing concepts, network security, digital evidence preservation, Linux administration, and web application development. I am eager to learn from your technical professionals and contribute responsibly to your organization's security operations.",
+      "I am a Year 2 student pursuing a BSc in Computer Security and Forensics at JOOUST, seeking an industrial attachment opportunity within your cybersecurity, networking, digital forensics, or IT team.",
       "",
       "Yours faithfully,",
       "Evance Otieno"
     ], "Downloaded Evance_Otieno_Cover_Letter.txt");
   };
 
-  ["downloadCvSide", "downloadCvMain"].forEach((id) => {
+  ["downloadCvTop", "downloadCvMain"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", downloadCv);
   });
 
   const coverBtn = document.getElementById("downloadCoverMain");
-  if (coverBtn) coverBtn.addEventListener("click", downloadCoverLetter);
+  if (coverBtn) coverBtn.addEventListener("click", downloadCover);
 
-  // 6. Copy Email Button
+  // 6. Copy Email
   const copyEmailBtn = document.getElementById("copyEmailBtn");
   const copyEmailFeedback = document.getElementById("copyEmailFeedback");
-
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", async () => {
       try {
@@ -172,11 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 7. Contact Form Validation
   const form = document.getElementById("portfolioContactForm");
   const submitStatus = document.getElementById("submitStatus");
-
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-
       const name = document.getElementById("senderName").value.trim();
       const email = document.getElementById("senderEmail").value.trim();
       const topic = document.getElementById("senderTopic").value.trim();
@@ -190,26 +166,10 @@ document.addEventListener("DOMContentLoaded", () => {
       submitStatus.className = "submit-status";
 
       let valid = true;
-
-      if (name.length < 2) {
-        document.getElementById("errName").textContent = "Please enter your name (at least 2 characters).";
-        valid = false;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("errEmail").textContent = "Please enter a valid email address.";
-        valid = false;
-      }
-
-      if (topic.length < 3) {
-        document.getElementById("errTopic").textContent = "Please enter a subject or topic.";
-        valid = false;
-      }
-
-      if (msg.length < 10) {
-        document.getElementById("errMessage").textContent = "Please enter at least 10 characters.";
-        valid = false;
-      }
+      if (name.length < 2) { document.getElementById("errName").textContent = "Enter at least 2 characters."; valid = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById("errEmail").textContent = "Enter a valid email address."; valid = false; }
+      if (topic.length < 3) { document.getElementById("errTopic").textContent = "Enter a subject or topic."; valid = false; }
+      if (msg.length < 10) { document.getElementById("errMessage").textContent = "Enter at least 10 characters."; valid = false; }
 
       if (valid) {
         submitStatus.textContent = `Message validated for ${name}. Ready to send to e6807200@gmail.com.`;
