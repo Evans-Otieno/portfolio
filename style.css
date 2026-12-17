@@ -53,6 +53,7 @@ body {
   z-index: -1;
   pointer-events: none;
   opacity: 0.45;
+  background-color: var(--page-bg);
   background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
   background-size: 28px 28px;
 }
