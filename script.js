@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const html = document.documentElement;
+  const body = document.body;
   const modeBtn = document.getElementById("modeBtn");
 
   // 1. Italic Name Color Cycles Every 1 Second
@@ -28,24 +29,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   }
 
-  // 2. Shift Between Light Mode and Dark Mode (Saved in localStorage)
+  // 2. Working Light Mode & Dark Mode Toggle
   const applyMode = (mode) => {
-    const validMode = mode === "light" ? "light" : "dark";
-    html.setAttribute("data-mode", validMode);
-    if (document.body) {
-      document.body.setAttribute("data-mode", validMode);
+    const isLight = mode === "light";
+    const activeMode = isLight ? "light" : "dark";
+    html.setAttribute("data-mode", activeMode);
+    if (body) {
+      body.setAttribute("data-mode", activeMode);
+      body.classList.toggle("light-mode", isLight);
     }
     try {
-      localStorage.setItem("eo_mode", validMode);
+      localStorage.setItem("eo_mode", activeMode);
     } catch {
       // Ignore storage restrictions if any
     }
     if (modeBtn) {
-      modeBtn.textContent = validMode === "dark" ? "Light Mode" : "Dark Mode";
-      modeBtn.setAttribute(
-        "aria-label",
-        validMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"
-      );
+      modeBtn.textContent = isLight ? "Dark Mode" : "Light Mode";
     }
   };
 
